@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Izzat & Keysha — Sejauh Ini Bareng</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans (Bersih), Playfair Display (Judul), Caveat (Aksen Polaroid) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #fffaf6;
+      --warm-blush: #fdf0ec;
+      --soft-rose: #f3c4cf;
+      --rose-accent: #c46a7e;
+      --slate-soft: #3d3538;
+      --slate-muted: #706065;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 10% 12%, rgba(253, 240, 236, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 90% 25%, rgba(243, 196, 207, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(253, 240, 236, 0.8) 0%, transparent 50%);
+      color: var(--slate-soft);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Card Glass Lembut */
+    .soft-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(243, 196, 207, 0.55);
+      box-shadow: 0 14px 36px -14px rgba(196, 106, 126, 0.14);
+    }
+
+    /* Animasi Vinyl Berputar */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinVinyl 6s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Bar Equalizer Mini */
+    @keyframes barBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--rose-accent);
+      transition: height 0.2s ease;
+    }
+    .playing .eq-bar:nth-child(1) { animation: barBounce 0.7s ease-in-out infinite 0s; }
+    .playing .eq-bar:nth-child(2) { animation: barBounce 0.55s ease-in-out infinite 0.15s; }
+    .playing .eq-bar:nth-child(3) { animation: barBounce 0.8s ease-in-out infinite 0.3s; }
+    .playing .eq-bar:nth-child(4) { animation: barBounce 0.6s ease-in-out infinite 0.1s; }
+
+    /* Efek Polaroid */
+    .polaroid {
+      background: #ffffff;
+      padding: 12px 12px 18px 12px;
+      border-radius: 14px;
+      box-shadow: 0 12px 26px -10px rgba(61, 53, 56, 0.14);
+      border: 1px solid rgba(243, 196, 207, 0.45);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 18px 34px -10px rgba(196, 106, 126, 0.22);
+    }
+
+    /* Partikel Hati Lembut */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: flyUp var(--dur, 2.2s) ease-out forwards;
+    }
+    @keyframes flyUp {
+      0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.92; }
+      100% { transform: translate(var(--dx, 0px), var(--dy, -170px)) scale(var(--scale, 1.15)) rotate(var(--rot, 18deg)); opacity: 0; }
+    }
+
+    /* Animasi Pop & Shake */
+    @keyframes popSoft {
+      0% { transform: scale(0.95); opacity: 0.6; }
+      65% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popSoft 0.3s ease-out forwards;
+    }
+
+    @keyframes shakeSoft {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeSoft 0.32s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-28 sm:pb-24">
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] flex flex-col items-center gap-2 pointer-events-none w-[90%] max-w-sm"></div>
+
+  <!-- Navigasi Atas Simpel -->
+  <header class="sticky top-3 z-40 px-4">
+    <nav class="max-w-3xl mx-auto soft-card rounded-full px-4 py-2.5 flex items-center justify-between gap-2">
+      <a href="#hero" class="font-serif-title font-semibold text-base sm:text-lg text-[#9e4f62] flex items-center gap-1.5">
+        <span>Izzat</span>
+        <span class="text-[#d68c9e]">&</span>
+        <span>Keysha</span>
+      </a>
+      <div class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-semibold text-[#706065]">
+        <a href="#playlist" class="px-2.5 py-1 rounded-full hover:bg-[#fdf0ec] hover:text-[#9e4f62] transition">Lagu</a>
+        <a href="#kuis" class="px-2.5 py-1 rounded-full hover:bg-[#fdf0ec] hover:text-[#9e4f62] transition">Kuis</a>
+        <a href="#galeri" class="px-2.5 py-1 rounded-full hover:bg-[#fdf0ec] hover:text-[#9e4f62] transition">Foto</a>
+        <a href="#pesan" class="px-2.5 py-1 rounded-full hover:bg-[#fdf0ec] hover:text-[#9e4f62] transition">Pesan</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 space-y-12 sm:space-y-16">
+
+    <!-- ===================================================== -->
+    <!-- 1. HERO + LIVE TIMER JADIAN (8 DESEMBER 2025)         -->
+    <!-- ===================================================== -->
+    <section id="hero" class="pt-10 sm:pt-14 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fdf0ec] border border-[#f3c4cf] text-[#9e4f62] text-xs font-semibold mb-5">
+        <span>Sejak 8 Desember 2025</span>
+      </div>
+
+      <h1 class="font-serif-title text-4xl sm:text-6xl font-semibold text-[#3d3538] tracking-tight mb-3">
+        Izzat <span class="italic text-[#c46a7e]">&</span> Keysha
+      </h1>
+
+      <p class="text-[#706065] text-base sm:text-lg max-w-lg mx-auto leading-relaxed mb-8">
+        Sudah sejauh ini bareng, dan masih tetap seru.
+      </p>
+
+      <!-- Kotak Live Counter -->
+      <div class="soft-card rounded-[2rem] p-5 sm:p-7 max-w-2xl mx-auto mb-8">
+        <div class="text-xs font-bold uppercase tracking-widest text-[#c46a7e] mb-4" id="timer-status-label">
+          Waktu yang sudah kita lewati bareng
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
+          <div class="bg-[#fff6f3] border border-[#f3c4cf]/60 rounded-2xl py-3.5 px-2">
+            <div id="t-months" class="font-serif-title text-2xl sm:text-3xl font-bold text-[#9e4f62]">0</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#7d686e] mt-0.5" id="t-months-label">Bulan</div>
+          </div>
+          <div class="bg-[#fff6f3] border border-[#f3c4cf]/60 rounded-2xl py-3.5 px-2">
+            <div id="t-days" class="font-serif-title text-2xl sm:text-3xl font-bold text-[#9e4f62]">0</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#7d686e] mt-0.5">Hari</div>
+          </div>
+          <div class="bg-[#fff6f3] border border-[#f3c4cf]/60 rounded-2xl py-3.5 px-2">
+            <div id="t-hours" class="font-serif-title text-2xl sm:text-3xl font-bold text-[#9e4f62]">00</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#7d686e] mt-0.5">Jam</div>
+          </div>
+          <div class="bg-[#fff6f3] border border-[#f3c4cf]/60 rounded-2xl py-3.5 px-2">
+            <div id="t-minutes" class="font-serif-title text-2xl sm:text-3xl font-bold text-[#9e4f62]">00</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#7d686e] mt-0.5">Menit</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-[#fff6f3] border border-[#f3c4cf]/60 rounded-2xl py-3.5 px-2">
+            <div id="t-seconds" class="font-serif-title text-2xl sm:text-3xl font-bold text-[#9e4f62]">00</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#7d686e] mt-0.5">Detik</div>
+          </div>
+        </div>
+        <p id="timer-total-days" class="text-xs font-medium text-[#8a757b] mt-3.5"></p>
+      </div>
+
+      <button id="btn-start-scroll" class="px-7 py-3.5 rounded-full bg-[#c46a7e] hover:bg-[#b35a6e] text-white font-semibold text-sm sm:text-base shadow-lg shadow-[#f3c4cf]/70 active:scale-95 transition cursor-pointer inline-flex items-center gap-2">
+        <span>Lihat Cerita Kita</span>
+        <span>↓</span>
+      </button>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 2. PLAYLIST LAGU FAVORIT                              -->
+    <!-- ===================================================== -->
+    <section id="playlist" class="soft-card rounded-[2rem] p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#c46a7e]">Soundtrack Kita</span>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-[#3d3538]">Lagu Kesukaan Berdua</h2>
+        </div>
+        <p class="text-xs text-[#706065]">Klik play untuk muter di mini player bawah.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="playlist-grid">
+        <!-- Daftar lagu diisi oleh JavaScript -->
+      </div>
+
+      <!-- Petunjuk MP3 Lokal -->
+      <div class="mt-5 p-3.5 rounded-2xl bg-[#fff6f3] border border-dashed border-[#f3c4cf] text-xs text-[#706065] leading-relaxed">
+        💡 <strong>Tips kalau mau lagu bunyi langsung di web:</strong> Nanti tinggal taruh file <code>still-the-one.mp3</code> dan <code>please-let-me-get.mp3</code> satu folder sama file HTML ini, lalu isi kolom <code>src</code> di bagian <code>TRACKS</code> pada kode JavaScript.
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 3. KUIS TENTANG KITA (7 PERTANYAAN)                   -->
+    <!-- ===================================================== -->
+    <section id="kuis" class="soft-card rounded-[2rem] p-6 sm:p-8">
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#c46a7e]">Cek Ingatan</span>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-[#3d3538]">Kuis Tentang Kita</h2>
+        <p class="text-sm text-[#706065] mt-1">7 pertanyaan santai. Jawab jujur, nggak boleh nyontek.</p>
+      </div>
+
+      <!-- Area Pertanyaan Kuis -->
+      <div id="quiz-active" class="max-w-xl mx-auto">
+        <div class="flex items-center justify-between text-xs font-bold text-[#9e4f62] mb-2">
+          <span id="q-progress-text">Pertanyaan 1 / 7</span>
+          <span id="q-score-text">Skor: 0</span>
+        </div>
+
+        <div class="w-full h-2 bg-[#fdf0ec] rounded-full overflow-hidden mb-5">
+          <div id="q-progress-bar" class="h-full bg-[#c46a7e] rounded-full transition-all duration-300" style="width: 14%;"></div>
+        </div>
+
+        <div id="q-card" class="bg-[#fffaf7] border border-[#f3c4cf]/70 rounded-3xl p-5 sm:p-6">
+          <h3 id="q-question" class="font-serif-title text-xl sm:text-2xl font-semibold text-[#3d3538] leading-snug mb-5"></h3>
+          <div id="q-options" class="grid grid-cols-1 gap-2.5"></div>
+          <div id="q-feedback" class="mt-4 min-h-[24px] text-sm font-semibold text-center text-[#9e4f62]"></div>
+        </div>
+      </div>
+
+      <!-- Area Hasil Kuis -->
+      <div id="quiz-result" class="hidden text-center py-4 max-w-md mx-auto animate-pop">
+        <div id="res-emoji" class="text-5xl mb-3">😌</div>
+        <h3 id="res-title" class="font-serif-title text-2xl sm:text-3xl font-semibold text-[#3d3538] mb-2"></h3>
+        <p id="res-score" class="text-sm font-bold text-[#c46a7e] mb-2"></p>
+        <p id="res-comment" class="text-sm sm:text-base text-[#706065] leading-relaxed mb-6"></p>
+        <button id="btn-quiz-restart" class="px-6 py-2.5 rounded-full bg-[#fdf0ec] hover:bg-[#f9e1da] border border-[#f3c4cf] text-[#9e4f62] font-semibold text-sm transition cursor-pointer">
+          Ulangi Kuis
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4. GALERI FOTO BERDUA (POLAROID INTERAKTIF)           -->
+    <!-- ===================================================== -->
+    <section id="galeri" class="space-y-6">
+      <div class="text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#c46a7e]">Galeri Kecil</span>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-[#3d3538]">Momen Kita Berdua</h2>
+        <p class="text-sm text-[#706065] mt-1">Klik tombol <strong>Ganti Foto</strong> di tiap Polaroid buat pasang foto dari HP/laptopmu.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- POLAROID 1 -->
+        <div class="polaroid -rotate-1 flex flex-col">
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#fdf0ec] flex items-center justify-center">
+            <!-- GANTI SRC FOTO DI SINI -->
+            <img id="photo-img-0" src="" alt="Foto 1" class="hidden w-full h-full object-cover" />
+            <div id="photo-ph-0" class="text-center px-4">
+              <div class="text-4xl mb-2">📷</div>
+              <p class="text-xs font-semibold text-[#9e4f62]">Slot Foto 1</p>
+              <p class="text-[11px] text-[#8a757b]">Belum ada foto dipasang</p>
+            </div>
+          </div>
+          <div class="pt-3 flex justify-end">
+            <label class="px-3 py-1.5 rounded-full bg-[#fdf0ec] hover:bg-[#f3c4cf]/50 border border-[#f3c4cf] text-[#9e4f62] text-xs font-semibold cursor-pointer transition shrink-0">
+              Ganti Foto
+              <input type="file" accept="image/*" class="hidden photo-input" data-idx="0" />
+            </label>
+          </div>
+        </div>
+
+        <!-- POLAROID 2 -->
+        <div class="polaroid rotate-1 flex flex-col">
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#fdf0ec] flex items-center justify-center">
+            <!-- GANTI SRC FOTO DI SINI -->
+            <img id="photo-img-1" src="" alt="Foto 2" class="hidden w-full h-full object-cover" />
+            <div id="photo-ph-1" class="text-center px-4">
+              <div class="text-4xl mb-2">📷</div>
+              <p class="text-xs font-semibold text-[#9e4f62]">Slot Foto 2</p>
+              <p class="text-[11px] text-[#8a757b]">Belum ada foto dipasang</p>
+            </div>
+          </div>
+          <div class="pt-3 flex justify-end">
+            <label class="px-3 py-1.5 rounded-full bg-[#fdf0ec] hover:bg-[#f3c4cf]/50 border border-[#f3c4cf] text-[#9e4f62] text-xs font-semibold cursor-pointer transition shrink-0">
+              Ganti Foto
+              <input type="file" accept="image/*" class="hidden photo-input" data-idx="1" />
+            </label>
+          </div>
+        </div>
+
+        <!-- POLAROID 3 -->
+        <div class="polaroid rotate-1 flex flex-col">
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#fdf0ec] flex items-center justify-center">
+            <!-- GANTI SRC FOTO DI SINI -->
+            <img id="photo-img-2" src="" alt="Foto 3" class="hidden w-full h-full object-cover" />
+            <div id="photo-ph-2" class="text-center px-4">
+              <div class="text-4xl mb-2">📷</div>
+              <p class="text-xs font-semibold text-[#9e4f62]">Slot Foto 3</p>
+              <p class="text-[11px] text-[#8a757b]">Belum ada foto dipasang</p>
+            </div>
+          </div>
+          <div class="pt-3 flex justify-end">
+            <label class="px-3 py-1.5 rounded-full bg-[#fdf0ec] hover:bg-[#f3c4cf]/50 border border-[#f3c4cf] text-[#9e4f62] text-xs font-semibold cursor-pointer transition shrink-0">
+              Ganti Foto
+              <input type="file" accept="image/*" class="hidden photo-input" data-idx="2" />
+            </label>
+          </div>
+        </div>
+
+        <!-- POLAROID 4 -->
+        <div class="polaroid -rotate-1 flex flex-col">
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#fdf0ec] flex items-center justify-center">
+            <!-- GANTI SRC FOTO DI SINI -->
+            <img id="photo-img-3" src="" alt="Foto 4" class="hidden w-full h-full object-cover" />
+            <div id="photo-ph-3" class="text-center px-4">
+              <div class="text-4xl mb-2">📷</div>
+              <p class="text-xs font-semibold text-[#9e4f62]">Slot Foto 4</p>
+              <p class="text-[11px] text-[#8a757b]">Belum ada foto dipasang</p>
+            </div>
+          </div>
+          <div class="pt-3 flex justify-end">
+            <label class="px-3 py-1.5 rounded-full bg-[#fdf0ec] hover:bg-[#f3c4cf]/50 border border-[#f3c4cf] text-[#9e4f62] text-xs font-semibold cursor-pointer transition shrink-0">
+              Ganti Foto
+              <input type="file" accept="image/*" class="hidden photo-input" data-idx="3" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 5. PESAN PENUTUP (SANTAI, JUJUR, NGGAK SOK SWEET)     -->
+    <!-- ===================================================== -->
+    <section id="pesan" class="soft-card rounded-[2rem] p-7 sm:p-10 text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#c46a7e]">Untuk Keysha</span>
+      <h2 class="font-serif-title text-2xl sm:text-3xl font-semibold text-[#3d3538] mt-1 mb-5">
+        Pesan Singkat dari Izzat
+      </h2>
+
+      <p class="text-[#56494d] text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-6">
+        “Sayang, maaf ya Sa gabut sekali. Makanya Sa buat ini buat kau. Semoga kau suka. Ini hasil gabutnya Sa hehehe.”
+      </p>
+
+      <button id="btn-hug" class="px-7 py-3.5 rounded-full bg-[#fdf0ec] hover:bg-[#f8e1da] border border-[#f3c4cf] text-[#9e4f62] font-bold text-sm sm:text-base active:scale-95 transition cursor-pointer inline-flex items-center gap-2">
+        <span>🤗</span>
+        <span>Kirim Pelukan Virtual</span>
+      </button>
+      <p id="hug-info" class="text-xs text-[#8a757b] mt-3 font-medium">Sudah terkirim 0 kali di perangkat ini.</p>
+    </section>
+
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- FLOATING MINI MUSIC PLAYER (BAWAH LAYAR)              -->
+  <!-- ===================================================== -->
+  <div id="mini-player" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl soft-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 border border-[#f3c4cf]">
+    <!-- Vinyl + Info Lagu -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div id="vinyl-disc" class="w-10 h-10 rounded-full bg-gradient-to-br from-[#3d3538] via-[#5c4e53] to-[#2b2427] border-2 border-[#f3c4cf] flex items-center justify-center shrink-0 vinyl-spin vinyl-paused">
+        <div class="w-3 h-3 rounded-full bg-[#fdf0ec]"></div>
+      </div>
+      <div class="min-w-0">
+        <div id="player-title" class="text-xs sm:text-sm font-bold text-[#3d3538] truncate">Still the One</div>
+        <div id="player-artist" class="text-[11px] text-[#706065] truncate">Shania Twain</div>
+      </div>
+    </div>
+
+    <!-- Bar Equalizer + Kontrol -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div id="eq-bars" class="hidden sm:flex items-end gap-0.5 h-5 mr-1">
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+      </div>
+      <button id="btn-prev" aria-label="Lagu sebelumnya" class="w-8 h-8 rounded-full hover:bg-[#fdf0ec] text-[#706065] hover:text-[#9e4f62] flex items-center justify-center text-sm cursor-pointer transition">⏮</button>
+      <button id="btn-play" aria-label="Play atau Pause" class="w-9 h-9 rounded-full bg-[#c46a7e] hover:bg-[#b35a6e] text-white flex items-center justify-center text-sm shadow-sm cursor-pointer transition">▶</button>
+      <button id="btn-next" aria-label="Lagu berikutnya" class="w-8 h-8 rounded-full hover:bg-[#fdf0ec] text-[#706065] hover:text-[#9e4f62] flex items-center justify-center text-sm cursor-pointer transition">⏭</button>
+    </div>
+  </div>
+
+  <!-- Elemen Audio untuk file MP3 lokal nanti -->
+  <audio id="bg-audio" preload="none"></audio>
+
+  <script>
+    /* ============================================================
+       HELPER: TOAST & PARTIKEL HATI
+       ============================================================ */
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'animate-pop bg-white/95 border border-[#f3c4cf] text-[#7a3f4f] px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold text-center';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 350);
+      }, 2600);
+    }
+
+    function spawnHearts(x, y, count = 12) {
+      const icons = ['💗', '💕', '🤍', '🌸', '✨'];
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'floating-heart';
+        span.textContent = icons[Math.floor(Math.random() * icons.length)];
+        span.style.left = `${x}px`;
+        span.style.top = `${y}px`;
+        span.style.fontSize = `${Math.random() * 12 + 15}px`;
+        span.style.setProperty('--dx', `${(Math.random() - 0.5) * 180}px`);
+        span.style.setProperty('--dy', `${-(Math.random() * 150 + 80)}px`);
+        span.style.setProperty('--rot', `${(Math.random() - 0.5) * 45}deg`);
+        span.style.setProperty('--dur', `${(Math.random() * 0.9 + 1.4).toFixed(2)}s`);
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 2400);
+      }
+    }
+
+    /* ============================================================
+       1. LIVE TIMER JADIAN (8 DESEMBER 2025)
+       ============================================================ */
+    const START_DATE_STR = '2025-12-08T00:00:00';
+    const startDate = new Date(START_DATE_STR);
+
+    function updateTimer() {
+      const now = new Date();
+      const diffMs = now.getTime() - startDate.getTime();
+      const absDiff = Math.abs(diffMs);
+
+      const statusLabel = document.getElementById('timer-status-label');
+      const totalDaysEl = document.getElementById('timer-total-days');
+
+      if (diffMs < 0) {
+        statusLabel.textContent = 'Menghitung mundur menuju 8 Desember 2025';
+      } else {
+        statusLabel.textContent = 'Waktu yang sudah kita lewati bareng';
+      }
+
+      // Hitung Bulan & Sisa Hari secara akurat
+      let from = diffMs >= 0 ? new Date(startDate) : new Date(now);
+      let to = diffMs >= 0 ? new Date(now) : new Date(startDate);
+
+      let totalMonths = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+      let temp = new Date(from);
+      temp.setMonth(temp.getMonth() + totalMonths);
+      if (temp > to) {
+        totalMonths--;
+        temp = new Date(from);
+        temp.setMonth(temp.getMonth() + totalMonths);
+      }
+
+      const remMs = Math.max(0, to.getTime() - temp.getTime());
+      const days = Math.floor(remMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((remMs / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((remMs / (1000 * 60)) % 60);
+      const seconds = Math.floor((remMs / 1000) % 60);
+
+      document.getElementById('t-months').textContent = totalMonths;
+      document.getElementById('t-days').textContent = days;
+      document.getElementById('t-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('t-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('t-seconds').textContent = String(seconds).padStart(2, '0');
+
+      const totalDaysAll = Math.floor(absDiff / (1000 * 60 * 60 * 24));
+      totalDaysEl.textContent = diffMs >= 0
+        ? `Total sudah ${totalDaysAll} hari bareng.`
+        : `Tinggal ${totalDaysAll} hari lagi.`;
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    document.getElementById('btn-start-scroll').addEventListener('click', () => {
+      document.getElementById('playlist').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       2. PLAYLIST & MINI MUSIC PLAYER
+       ============================================================ */
+    const TRACKS = [
+      {
+        title: "Still the One",
+        artist: "Shania Twain",
+        src: "", // Ganti dengan "./still-the-one.mp3" jika file MP3 lokal sudah ada
+        spotify: "https://open.spotify.com/search/You%27re%20Still%20the%20One%20Shania%20Twain",
+        youtube: "https://www.youtube.com/results?search_query=You%27re+Still+the+One+Shania+Twain",
+        note: "Lagu wajib yang bikin suasana langsung hangat."
+      },
+      {
+        title: "Please, Please, Please, Let Me Get What I Want",
+        artist: "The Smiths",
+        src: "", // Ganti dengan "./please-let-me-get.mp3" jika file MP3 lokal sudah ada
+        spotify: "https://open.spotify.com/search/Please%20Please%20Please%20Let%20Me%20Get%20What%20I%20Want%20The%20Smiths",
+        youtube: "https://www.youtube.com/results?search_query=Please+Please+Please+Let+Me+Get+What+I+Want+The+Smiths",
+        note: "Klasik, kalem, dan pas banget buat nemenin sore."
+      }
+    ];
+
+    let trackIdx = 0;
+    let isPlaying = false;
+    const audioEl = document.getElementById('bg-audio');
+    const vinylDisc = document.getElementById('vinyl-disc');
+    const eqBars = document.getElementById('eq-bars');
+    const btnPlay = document.getElementById('btn-play');
+
+    function renderPlaylist() {
+      const grid = document.getElementById('playlist-grid');
+      grid.innerHTML = TRACKS.map((t, i) => `
+        <div class="bg-[#fffaf7] border border-[#f3c4cf]/70 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-semibold text-[#3d3538] text-sm sm:text-base leading-snug">${t.title}</h3>
+              <button type="button" onclick="selectAndPlay(${i})" class="shrink-0 w-8 h-8 rounded-full bg-[#fdf0ec] hover:bg-[#f3c4cf]/60 text-[#9e4f62] flex items-center justify-center text-xs cursor-pointer transition" title="Pilih lagu ini">
+                ${isPlaying && trackIdx === i ? '⏸' : '▶'}
+              </button>
+            </div>
+            <p class="text-xs font-semibold text-[#c46a7e] mt-0.5">${t.artist}</p>
+            <p class="text-xs text-[#706065] mt-2">${t.note}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="${t.spotify}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#e9f7ee] text-[#1f6b3d] text-[11px] font-bold hover:brightness-95 transition">Spotify ↗</a>
+            <a href="${t.youtube}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#fdeceb] text-[#a63029] text-[11px] font-bold hover:brightness-95 transition">YouTube ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updatePlayerUI() {
+      const t = TRACKS[trackIdx];
+      document.getElementById('player-title').textContent = t.title;
+      document.getElementById('player-artist').textContent = t.artist;
+      btnPlay.textContent = isPlaying ? '⏸' : '▶';
+      vinylDisc.classList.toggle('vinyl-paused', !isPlaying);
+      eqBars.classList.toggle('playing', isPlaying);
+      renderPlaylist();
+    }
+
+    window.selectAndPlay = function (i) {
+      if (trackIdx === i) {
+        togglePlay();
+      } else {
+        trackIdx = i;
+        isPlaying = true;
+        applyAudioSource();
+        updatePlayerUI();
+      }
+    };
+
+    function applyAudioSource() {
+      const t = TRACKS[trackIdx];
+      if (t.src) {
+        if (!audioEl.src.endsWith(t.src.replace('./', ''))) {
+          audioEl.src = t.src;
+        }
+        if (isPlaying) {
+          audioEl.play().catch(() => {});
+        } else {
+          audioEl.pause();
+        }
+      } else if (isPlaying) {
+        showToast(`Lagi muter "${t.title}" (mode preview). Buka Spotify/YouTube di atas untuk dengar penuh!`);
+      }
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      applyAudioSource();
+      updatePlayerUI();
+    }
+
+    btnPlay.addEventListener('click', togglePlay);
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length;
+      if (isPlaying) applyAudioSource();
+      updatePlayerUI();
+    });
+    document.getElementById('btn-next').addEventListener('click', () => {
+      trackIdx = (trackIdx + 1) % TRACKS.length;
+      if (isPlaying) applyAudioSource();
+      updatePlayerUI();
+    });
+
+    updatePlayerUI();
+
+    /* ============================================================
+       3. KUIS TENTANG KITA (7 PERTANYAAN)
+       ============================================================ */
+    const QUIZ = [
+      {
+        q: "Di mana tempat pertama kali kita ketemu?",
+        options: ["Rana Loba", "Cafe Kalin", "Pasketa", "Taman Kota"],
+        correct: 0,
+        rightMsg: "Betul! Di Rana Loba, titik awal cerita kita.",
+        wrongMsg: "Eh masa lupa? Jawabannya di Rana Loba."
+      },
+      {
+        q: "Makanan dan minuman apa yang paling sering kita beli atau makan bareng?",
+        options: [
+          "Sushi dan matcha",
+          "Mie, nasi goreng, kopi, dan jus",
+          "Tahu tek, gado-gado, dan jus jeruk",
+          "Bakso dan es teh"
+        ],
+        correct: 1,
+        rightMsg: "Nah bener, kombinasi andalan paling aman!",
+        wrongMsg: "Kurang pas. Yang bener: Mie, nasi goreng, kopi, dan jus."
+      },
+      {
+        q: "Siapa yang paling gampang ngambek di antara kita berdua?",
+        options: ["Izzat", "Keysha", "Siti Nur Aini", "Janet Pantur"],
+        correct: 1,
+        rightMsg: "Jujur banget nih, memang Keysha juaranya.",
+        wrongMsg: "Masa nggak ngaku? Jawabannya Keysha."
+      },
+      {
+        q: "Siapa yang paling duluan bilang kangen?",
+        options: ["Keysha", "Izzat", "Sama-sama jaim", "Gengsi duluan"],
+        correct: 0,
+        rightMsg: "Bener banget, Keysha yang paling duluan.",
+        wrongMsg: "Salah nih, yang duluan bilang kangen itu Keysha."
+      },
+      {
+        q: "Izzat paling suka makan apa?",
+        options: ["Bakso", "Terang bulan", "Roti bakar", "Steak"],
+        correct: 1,
+        rightMsg: "Pinter banget! Terang bulan emang nggak ada obat.",
+        wrongMsg: "Waduh salah nih, Izzat paling suka makan terang bulan."
+      },
+      {
+        q: "Kota atau tempat impian yang pengin banget kita kunjungin bareng?",
+        options: [
+          "Jakarta & Sumatera",
+          "Bandung & Yogya",
+          "Bali & Surabaya",
+          "Papua, Labuan Bajo, & Ende"
+        ],
+        correct: 2,
+        rightMsg: "Aamiin! Bali & Surabaya siap kita coret dari wishlist.",
+        wrongMsg: "Bukan itu, kita pengennya ke Bali & Surabaya."
+      },
+      {
+        q: "Tanggal atau momen paling berkesan bagi kita?",
+        options: ["8 Desember 2025", "1 Januari 2026", "14 Februari 2026", "17 Agustus 2025"],
+        correct: 0,
+        rightMsg: "8 Desember 2025. Nggak mungkin salah kalau ini!",
+        wrongMsg: "Wah bahaya nih kalau salah tanggal—8 Desember 2025!"
+      }
+    ];
+
+    let qIndex = 0;
+    let qScore = 0;
+    let qLocked = false;
+
+    const quizActive = document.getElementById('quiz-active');
+    const quizResult = document.getElementById('quiz-result');
+
+    function renderQuestion() {
+      qLocked = false;
+      const item = QUIZ[qIndex];
+      document.getElementById('q-progress-text').textContent = `Pertanyaan ${qIndex + 1} / ${QUIZ.length}`;
+      document.getElementById('q-score-text').textContent = `Skor: ${qScore}`;
+      document.getElementById('q-progress-bar').style.width = `${((qIndex + 1) / QUIZ.length) * 100}%`;
+      document.getElementById('q-question').textContent = item.q;
+      document.getElementById('q-feedback').textContent = '';
+
+      const qCard = document.getElementById('q-card');
+      qCard.classList.remove('animate-pop', 'animate-shake');
+      void qCard.offsetWidth;
+      qCard.classList.add('animate-pop');
+
+      const optsEl = document.getElementById('q-options');
+      optsEl.innerHTML = '';
+
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-4 py-3 rounded-2xl bg-white border border-[#f3c4cf] hover:bg-[#fdf0ec] text-[#3d3538] font-medium text-sm sm:text-base transition cursor-pointer';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => handleAnswer(i, btn));
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, btn) {
+      if (qLocked) return;
+      qLocked = true;
+
+      const item = QUIZ[qIndex];
+      const fb = document.getElementById('q-feedback');
+      const allBtns = document.querySelectorAll('#q-options button');
+      allBtns.forEach(b => (b.disabled = true));
+
+      if (selectedIdx === item.correct) {
+        qScore++;
+        btn.className = 'w-full text-left px-4 py-3 rounded-2xl bg-[#e9f7ee] border border-[#8bd3a4] text-[#1f5c35] font-bold text-sm sm:text-base';
+        fb.textContent = item.rightMsg;
+        fb.className = 'mt-4 min-h-[24px] text-sm font-semibold text-center text-[#246b3e]';
+        const r = btn.getBoundingClientRect();
+        spawnHearts(r.left + r.width / 2, r.top, 8);
+      } else {
+        btn.className = 'w-full text-left px-4 py-3 rounded-2xl bg-[#fdeceb] border border-[#f2a29d] text-[#9b312a] font-semibold text-sm sm:text-base';
+        allBtns[item.correct].className = 'w-full text-left px-4 py-3 rounded-2xl bg-[#e9f7ee] border border-[#8bd3a4] text-[#1f5c35] font-bold text-sm sm:text-base';
+        fb.textContent = item.wrongMsg;
+        fb.className = 'mt-4 min-h-[24px] text-sm font-semibold text-center text-[#a63029]';
+        const qCard = document.getElementById('q-card');
+        qCard.classList.remove('animate-shake');
+        void qCard.offsetWidth;
+        qCard.classList.add('animate-shake');
+      }
+
+      document.getElementById('q-score-text').textContent = `Skor: ${qScore}`;
+
+      setTimeout(() => {
+        qIndex++;
+        if (qIndex < QUIZ.length) {
+          renderQuestion();
+        } else {
+          showQuizResult();
+        }
+      }, 1350);
+    }
+
+    function showQuizResult() {
+      quizActive.classList.add('hidden');
+      quizResult.classList.remove('hidden');
+
+      document.getElementById('res-score').textContent = `Skor akhir: ${qScore} / ${QUIZ.length}`;
+      const emojiEl = document.getElementById('res-emoji');
+      const titleEl = document.getElementById('res-title');
+      const commentEl = document.getElementById('res-comment');
+
+      if (qScore === QUIZ.length) {
+        emojiEl.textContent = '🎉';
+        titleEl.textContent = 'Mantap, hafal semua!';
+        commentEl.textContent = 'Nggak ada yang meleset satu pun. Lumayan, boleh request mie atau nasi goreng.';
+      } else if (qScore >= 5) {
+        emojiEl.textContent = '😌';
+        titleEl.textContent = 'Oke lah, lulus!';
+        commentEl.textContent = 'Masih ingat sebagian besar. Nanti sisanya kita ingat-ingat bareng sambil ngopi.';
+      } else {
+        emojiEl.textContent = '😅';
+        titleEl.textContent = 'Perlu ngobrol lagi nih';
+        commentEl.textContent = 'Skor segini kayaknya kode buat jalan bareng lagi dalam waktu dekat.';
+      }
+      spawnHearts(window.innerWidth / 2, window.innerHeight / 2, 18);
+    }
+
+    document.getElementById('btn-quiz-restart').addEventListener('click', () => {
+      qIndex = 0;
+      qScore = 0;
+      quizResult.classList.add('hidden');
+      quizActive.classList.remove('hidden');
+      renderQuestion();
+    });
+
+    renderQuestion();
+
+    /* ============================================================
+       4. GALERI POLAROID (UPLOAD FOTO LOKAL + localStorage)
+       ============================================================ */
+    const PHOTO_KEY_PREFIX = 'izzat_keysha_photo_';
+
+    function applyPhotoToSlot(idx, dataUrl) {
+      const img = document.getElementById(`photo-img-${idx}`);
+      const ph = document.getElementById(`photo-ph-${idx}`);
+      if (!img || !ph) return;
+      if (dataUrl) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      } else if (img.getAttribute('src')) {
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      }
+    }
+
+    // Muat foto tersimpan dari localStorage saat halaman dibuka
+    for (let i = 0; i < 4; i++) {
+      try {
+        const saved = localStorage.getItem(PHOTO_KEY_PREFIX + i);
+        if (saved) applyPhotoToSlot(i, saved);
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('.photo-input').forEach((input) => {
+      input.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const idx = input.getAttribute('data-idx');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          applyPhotoToSlot(idx, dataUrl);
+          try {
+            localStorage.setItem(PHOTO_KEY_PREFIX + idx, dataUrl);
+            showToast('Foto berhasil dipasang & tersimpan di perangkat ini!');
+          } catch (err) {
+            showToast('Foto tampil! (Ukuran terlalu besar untuk disimpan permanen di browser).');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    /* ============================================================
+       5. PELUKAN VIRTUAL (PENUTUP)
+       ============================================================ */
+    const HUG_KEY = 'izzat_keysha_hugs';
+    let hugs = parseInt(localStorage.getItem(HUG_KEY) || '0', 10);
+    const hugInfo = document.getElementById('hug-info');
+    hugInfo.textContent = `Sudah terkirim ${hugs} kali di perangkat ini.`;
+
+    const HUG_MSGS = [
+      'Pelukan virtual terkirim. Jangan ngambek lama-lama ya.',
+      'Peluk dari jauh dulu. Nanti ketemu langsung lagi.',
+      'Terkirim! Lumayan buat nambah mood hari ini.',
+      'Sudah mendarat. Istirahat yang cukup ya.'
+    ];
+
+    document.getElementById('btn-hug').addEventListener('click', function () {
+      hugs++;
+      localStorage.setItem(HUG_KEY, String(hugs));
+      hugInfo.textContent = `Sudah terkirim ${hugs} kali di perangkat ini.`;
+      const rect = this.getBoundingClientRect();
+      spawnHearts(rect.left + rect.width / 2, rect.top, 16);
+      showToast(HUG_MSGS[Math.floor(Math.random() * HUG_MSGS.length)]);
+    });
+  </script>
+</body>
+</html>
